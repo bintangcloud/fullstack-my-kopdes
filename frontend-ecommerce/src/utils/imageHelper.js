@@ -8,7 +8,12 @@ export const getSafeImageUrl = (img) => {
   let url = String(img).trim();
 
   // Jika berupa path lokal (contoh: '/uploads/abc.jpg' atau 'uploads/abc.jpg')
-  if (!url.startsWith("http://") && !url.startsWith("https://")) {
+  if (
+    !url.startsWith("http://") &&
+    !url.startsWith("https://") &&
+    !url.startsWith("data:") &&
+    !url.startsWith("blob:")
+  ) {
     const rawBase = import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
     const baseUrl = rawBase.replace(/\/api\/?$/, "");
     url = `${baseUrl}${url.startsWith("/") ? "" : "/"}${url}`;

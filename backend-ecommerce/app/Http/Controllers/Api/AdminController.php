@@ -46,15 +46,20 @@ class AdminController extends Controller
         $imgPath = 'https://via.placeholder.com/500';
         if ($request->hasFile('img')) {
             $file = $request->file('img');
-            $filename = time() . '_' . preg_replace('/[^a-zA-Z0-9._-]/', '', $file->getClientOriginalName());
-            $destination = public_path('uploads');
-            if (!file_exists($destination)) {
-                mkdir($destination, 0755, true);
-            }
-            $file->move($destination, $filename);
-            $imgPath = url('uploads/' . $filename);
-            if (str_starts_with($imgPath, 'http://') && !str_contains($imgPath, 'localhost') && !str_contains($imgPath, '127.0.0.1')) {
-                $imgPath = preg_replace('/^http:/i', 'https:', $imgPath);
+            if (env('VERCEL')) {
+                $mime = $file->getMimeType() ?: 'image/jpeg';
+                $imgPath = 'data:' . $mime . ';base64,' . base64_encode(file_get_contents($file->getRealPath()));
+            } else {
+                $filename = time() . '_' . preg_replace('/[^a-zA-Z0-9._-]/', '', $file->getClientOriginalName());
+                $destination = public_path('uploads');
+                if (!file_exists($destination)) {
+                    mkdir($destination, 0755, true);
+                }
+                $file->move($destination, $filename);
+                $imgPath = url('uploads/' . $filename);
+                if (str_starts_with($imgPath, 'http://') && !str_contains($imgPath, 'localhost') && !str_contains($imgPath, '127.0.0.1')) {
+                    $imgPath = preg_replace('/^http:/i', 'https:', $imgPath);
+                }
             }
         } elseif ($request->filled('img') && is_string($request->img)) {
             $imgPath = $request->img;
@@ -103,15 +108,20 @@ class AdminController extends Controller
         $imgPath = $product->img;
         if ($request->hasFile('img')) {
             $file = $request->file('img');
-            $filename = time() . '_' . preg_replace('/[^a-zA-Z0-9._-]/', '', $file->getClientOriginalName());
-            $destination = public_path('uploads');
-            if (!file_exists($destination)) {
-                mkdir($destination, 0755, true);
-            }
-            $file->move($destination, $filename);
-            $imgPath = url('uploads/' . $filename);
-            if (str_starts_with($imgPath, 'http://') && !str_contains($imgPath, 'localhost') && !str_contains($imgPath, '127.0.0.1')) {
-                $imgPath = preg_replace('/^http:/i', 'https:', $imgPath);
+            if (env('VERCEL')) {
+                $mime = $file->getMimeType() ?: 'image/jpeg';
+                $imgPath = 'data:' . $mime . ';base64,' . base64_encode(file_get_contents($file->getRealPath()));
+            } else {
+                $filename = time() . '_' . preg_replace('/[^a-zA-Z0-9._-]/', '', $file->getClientOriginalName());
+                $destination = public_path('uploads');
+                if (!file_exists($destination)) {
+                    mkdir($destination, 0755, true);
+                }
+                $file->move($destination, $filename);
+                $imgPath = url('uploads/' . $filename);
+                if (str_starts_with($imgPath, 'http://') && !str_contains($imgPath, 'localhost') && !str_contains($imgPath, '127.0.0.1')) {
+                    $imgPath = preg_replace('/^http:/i', 'https:', $imgPath);
+                }
             }
         } elseif ($request->filled('img') && is_string($request->img)) {
             $imgPath = $request->img;

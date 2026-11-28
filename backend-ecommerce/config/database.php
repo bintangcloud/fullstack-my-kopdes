@@ -3,6 +3,18 @@
 use Illuminate\Support\Str;
 use Pdo\Mysql;
 
+// Otomatis deteksi sertifikat SSL (terutama untuk TiDB Cloud di server Linux/Vercel)
+$mysqlSslCa = env('MYSQL_ATTR_SSL_CA');
+if ((!$mysqlSslCa || !@is_file($mysqlSslCa)) && str_contains((string) env('DB_HOST', ''), 'tidbcloud.com')) {
+    foreach (['/etc/pki/tls/certs/ca-bundle.crt', '/etc/ssl/certs/ca-certificates.crt', '/etc/ssl/cert.pem'] as $caPath) {
+        if (@is_file($caPath)) {
+            $mysqlSslCa = $caPath;
+            break;
+        }
+    }
+}
+$isServerless = (bool) env('VERCEL', false);
+
 return [
 
     /*
@@ -60,9 +72,9 @@ return [
             'strict' => true,
             'engine' => null,
             'options' => extension_loaded('pdo_mysql') ? array_filter([
-                \PDO::ATTR_PERSISTENT => true,
+                \PDO::ATTR_PERSISTENT => !$isServerless && env('DB_PERSISTENT', false),
                 \PDO::ATTR_EMULATE_PREPARES => true,
-                Mysql::ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
+                Mysql::ATTR_SSL_CA => $mysqlSslCa,
             ]) : [],
         ],
 
@@ -82,9 +94,9 @@ return [
             'strict' => true,
             'engine' => null,
             'options' => extension_loaded('pdo_mysql') ? array_filter([
-                \PDO::ATTR_PERSISTENT => true,
+                \PDO::ATTR_PERSISTENT => !$isServerless && env('DB_PERSISTENT', false),
                 \PDO::ATTR_EMULATE_PREPARES => true,
-                Mysql::ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
+                Mysql::ATTR_SSL_CA => $mysqlSslCa,
             ]) : [],
         ],
 
