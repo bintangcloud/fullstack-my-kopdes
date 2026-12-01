@@ -1,5 +1,20 @@
 <?php
 
+// Tangkap fatal error PHP agar tidak mengembalikan respons kosong tanpa pesan
+register_shutdown_function(function () {
+    $error = error_get_last();
+    if ($error && in_array($error['type'], [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR], true)) {
+        if (!headers_sent()) {
+            http_response_code(500);
+            header('Content-Type: application/json');
+        }
+        echo json_encode([
+            'fatal_error' => $error['message'],
+            'file' => basename($error['file']) . ':' . $error['line'],
+        ]);
+    }
+});
+
 // Normalisasi SCRIPT_NAME agar Laravel tidak memangkas prefix '/api' dari URL
 $_SERVER['SCRIPT_NAME'] = '/index.php';
 $_SERVER['PHP_SELF'] = '/index.php';
