@@ -1,5 +1,6 @@
 {
   "version": 2,
+  "fluid": false,
   "framework": null,
   "regions": ["sin1"],
   "installCommand": "echo 'Skipping npm install for API backend'",
