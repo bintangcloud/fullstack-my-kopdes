@@ -1,0 +1,12 @@
+{
+    "name": "my-kopdes/vercel-monorepo",
+    "description": "Root Vercel PHP composer bridge for MyKopDes monorepo",
+    "require": {
+        "php": "^8.4"
+    },
+    "scripts": {
+        "vercel": [
+            "@composer --working-dir=backend-ecommerce install --no-dev --optimize-autoloader --no-interaction --no-scripts"
+        ]
+    }
+}

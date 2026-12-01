@@ -14,7 +14,7 @@ export const getSafeImageUrl = (img) => {
     !url.startsWith("data:") &&
     !url.startsWith("blob:")
   ) {
-    const rawBase = import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
+    const rawBase = (import.meta.env.VITE_API_BASE_URL || "").trim() || (import.meta.env.PROD ? "" : "http://127.0.0.1:8000");
     const baseUrl = rawBase.replace(/\/api\/?$/, "");
     url = `${baseUrl}${url.startsWith("/") ? "" : "/"}${url}`;
   }

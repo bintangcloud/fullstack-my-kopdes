@@ -1,7 +1,12 @@
 import axios from "axios";
 
+const rawApiUrl = (import.meta.env.VITE_API_BASE_URL || "").trim();
+const resolvedBaseUrl = rawApiUrl
+  ? (rawApiUrl.startsWith("http") || rawApiUrl.startsWith("/") ? rawApiUrl : `https://${rawApiUrl}`)
+  : (import.meta.env.PROD ? "/api" : "http://127.0.0.1:8000/api");
+
 const apiClient = axios.create({
-  baseURL: (import.meta.env.VITE_API_BASE_URL && !import.meta.env.VITE_API_BASE_URL.startsWith("http") ? `https://${import.meta.env.VITE_API_BASE_URL}` : (import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000/api")),
+  baseURL: resolvedBaseUrl,
   headers: {
     Accept: "application/json",
   },

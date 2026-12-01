@@ -1,0 +1,8 @@
+/vendor
+/node_modules
+frontend-ecommerce/node_modules
+frontend-ecommerce/dist
+backend-ecommerce/vendor
+backend-ecommerce/node_modules
+backend-ecommerce/.env
+backend-ecommerce/storage/*.key
