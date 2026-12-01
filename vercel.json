@@ -4,7 +4,7 @@
   "framework": null,
   "regions": ["sin1"],
   "installCommand": "npm --prefix frontend-ecommerce install",
-  "buildCommand": "npm --prefix frontend-ecommerce run build",
+  "buildCommand": "npm --prefix frontend-ecommerce run build && rm -rf frontend-ecommerce/node_modules",
   "outputDirectory": "frontend-ecommerce/dist",
   "functions": {
     "api/index.php": {

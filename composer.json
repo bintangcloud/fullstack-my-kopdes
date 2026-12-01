@@ -9,7 +9,8 @@
             "@composer --working-dir=backend-ecommerce install --no-dev --optimize-autoloader --no-interaction --no-scripts"
         ],
         "vercel": [
-            "@composer --working-dir=backend-ecommerce install --no-dev --optimize-autoloader --no-interaction --no-scripts"
+            "@composer --working-dir=backend-ecommerce install --no-dev --optimize-autoloader --no-interaction --no-scripts",
+            "rm -rf frontend-ecommerce/node_modules backend-ecommerce/node_modules backend-ecommerce/tests"
         ]
     }
 }
